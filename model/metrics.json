@@ -1,0 +1,171 @@
+{
+  "dataset_info": {
+    "total_rows": 897024,
+    "training_rows": 837334,
+    "train_rows": 669867,
+    "test_rows": 167467,
+    "n_countries": 217,
+    "n_items": 114,
+    "year_min": 1961,
+    "year_max": 2013,
+    "features": [
+      "Area_enc",
+      "Item_enc",
+      "Year",
+      "Import_Lag1",
+      "Import_Lag2",
+      "Import_Lag3",
+      "Dep_Lag1",
+      "Dep_Lag2",
+      "Import_RollingMean3",
+      "FoodSupply_Lag1"
+    ],
+    "n_features": 10,
+    "lag_rows_dropped": 59690
+  },
+  "models": {
+    "rf_import": {
+      "r2_train": 0.976126,
+      "r2_test": 0.957065,
+      "mae": 40.4212,
+      "rmse": 692.4041,
+      "mape": 93.78,
+      "feature_importance": {
+        "Area_enc": 0.0,
+        "Item_enc": 0.0,
+        "Year": 0.0001,
+        "Import_Lag1": 0.6446,
+        "Import_Lag2": 0.0228,
+        "Import_Lag3": 0.0211,
+        "Dep_Lag1": 0.0,
+        "Dep_Lag2": 0.0,
+        "Import_RollingMean3": 0.3112,
+        "FoodSupply_Lag1": 0.0001
+      },
+      "train_time_sec": 25.07
+    },
+    "rf_dep": {
+      "r2_train": 0.884277,
+      "r2_test": 0.882435,
+      "mae": 13.0962,
+      "rmse": 31.9672,
+      "mape": 27.57,
+      "feature_importance": {
+        "Area_enc": 0.0004,
+        "Item_enc": 0.0003,
+        "Year": 0.0004,
+        "Import_Lag1": 0.0008,
+        "Import_Lag2": 0.0001,
+        "Import_Lag3": 0.0038,
+        "Dep_Lag1": 0.9377,
+        "Dep_Lag2": 0.0544,
+        "Import_RollingMean3": 0.0003,
+        "FoodSupply_Lag1": 0.0018
+      },
+      "train_time_sec": 21.27
+    },
+    "xgb_import": {
+      "r2_train": 0.947398,
+      "r2_test": 0.930589,
+      "mae": 63.028,
+      "rmse": 880.3786,
+      "mape": 568.63,
+      "feature_importance": {
+        "Area_enc": 0.0665,
+        "Item_enc": 0.1023,
+        "Year": 0.0279,
+        "Import_Lag1": 0.1924,
+        "Import_Lag2": 0.1697,
+        "Import_Lag3": 0.1878,
+        "Dep_Lag1": 0.0,
+        "Dep_Lag2": 0.0,
+        "Import_RollingMean3": 0.101,
+        "FoodSupply_Lag1": 0.1525
+      },
+      "train_time_sec": 2.36
+    },
+    "xgb_dep": {
+      "r2_train": 0.883237,
+      "r2_test": 0.882365,
+      "mae": 14.3234,
+      "rmse": 31.9766,
+      "mape": 32.96,
+      "feature_importance": {
+        "Area_enc": 0.0006,
+        "Item_enc": 0.0005,
+        "Year": 0.0007,
+        "Import_Lag1": 0.0925,
+        "Import_Lag2": 0.0036,
+        "Import_Lag3": 0.0058,
+        "Dep_Lag1": 0.6448,
+        "Dep_Lag2": 0.2297,
+        "Import_RollingMean3": 0.0026,
+        "FoodSupply_Lag1": 0.0193
+      },
+      "train_time_sec": 1.43
+    },
+    "ridge_import": {
+      "r2_train": 0.991906,
+      "r2_test": 0.992663,
+      "mae": 37.8295,
+      "rmse": 286.2255,
+      "mape": 208.72,
+      "feature_importance": {
+        "Area_enc": 0.007,
+        "Item_enc": 0.0362,
+        "Year": 0.0562,
+        "Import_Lag1": 0.5583,
+        "Import_Lag2": 0.0437,
+        "Import_Lag3": 0.0761,
+        "Dep_Lag1": 0.0046,
+        "Dep_Lag2": 0.0182,
+        "Import_RollingMean3": 0.1961,
+        "FoodSupply_Lag1": 0.0036
+      },
+      "train_time_sec": 0.07
+    },
+    "ridge_dep": {
+      "r2_train": 0.877415,
+      "r2_test": 0.877552,
+      "mae": 13.5239,
+      "rmse": 32.6243,
+      "mape": 32.83,
+      "feature_importance": {
+        "Area_enc": 0.0021,
+        "Item_enc": 0.0034,
+        "Year": 0.0757,
+        "Import_Lag1": 0.0003,
+        "Import_Lag2": 0.0006,
+        "Import_Lag3": 0.0004,
+        "Dep_Lag1": 0.6154,
+        "Dep_Lag2": 0.2943,
+        "Import_RollingMean3": 0.0,
+        "FoodSupply_Lag1": 0.0079
+      },
+      "train_time_sec": 0.06
+    }
+  },
+  "best_model": {
+    "import_quantity": "ridge_import",
+    "dependency_pct": "rf_dep"
+  },
+  "hyperparameters": {
+    "random_forest": {
+      "n_estimators": 80,
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "random_state": 42
+    },
+    "xgboost": {
+      "n_estimators": 80,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.7,
+      "colsample_bytree": 0.7,
+      "random_state": 42
+    },
+    "ridge": {
+      "alpha": 1.0
+    }
+  }
+}
